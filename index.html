@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8d7ff">
-  <title>Birthday Goblin Club — Novelty Card Maker</title>
+  <title>Certified Chaos Club — VIP Party Pass Maker</title>
   <style>
     :root {
       color-scheme: light;
@@ -178,8 +178,8 @@
   <main class="page">
     <header>
       <p class="eyebrow">100% unofficial • 0% useful as ID</p>
-      <h1>Birthday Goblin Club</h1>
-      <p>Make a silly member card for your group chat. It is a novelty page, not an age check or identity document.</p>
+      <h1>Certified Chaos Club</h1>
+      <p>Make a ridiculous VIP pass for your next birthday hangout. It is a party prop, not an age check or identity document.</p>
     </header>
 
     <div class="warning" role="note">
@@ -190,48 +190,42 @@
 
     <div class="layout">
       <section class="panel" aria-labelledby="edit-heading">
-        <h2 id="edit-heading">Customize your club card</h2>
-        <label for="name-input">Goblin name</label>
-        <input id="name-input" type="text" maxlength="40" placeholder="Your very official goblin name" autocomplete="off">
+        <h2 id="edit-heading">Design your party pass</h2>
+        <label for="name-input">Guest of honor</label>
+        <input id="name-input" type="text" maxlength="40" placeholder="The birthday legend" autocomplete="off">
 
-        <label for="date-input">Birthday</label>
+        <label for="date-input">Party date</label>
         <input id="date-input" type="date">
-        <p class="hint">Just for fun. This card does not verify your age.</p>
+        <p class="hint">The date of the party, not anyone's birth date.</p>
 
-        <label for="photo-input">Profile picture</label>
+        <label for="photo-input">Guest photo</label>
         <input id="photo-input" type="file" accept="image/*">
         <p class="hint">Your picture stays in this browser tab; it is not uploaded.</p>
       </section>
 
       <section class="preview-wrap" aria-label="Card preview">
-        <article class="card" aria-label="Fictional novelty club card. Not a real ID.">
+        <article class="card" aria-label="Fictional birthday party pass. Not a real ID.">
           <div class="card-top">
-            <div class="club-name">Birthday<br>Goblin Club</div>
-            <div class="badge">NOVELTY MEMBER</div>
+            <div class="club-name">Certified<br>Chaos Club</div>
+            <div class="badge">VIP PARTY PASS</div>
           </div>
           <div class="card-main">
             <div class="avatar" id="avatar" aria-label="Default profile picture">👾</div>
             <div class="details">
-              <p class="field-label">Goblin name</p>
-              <p class="display-name" id="display-name">Mystery Goblin</p>
-              <div class="date-row">
-                <div>
-                  <p class="field-label">Birthday</p>
-                  <p class="date-value" id="display-date">Not set</p>
-                </div>
-                <div>
-                  <p class="field-label">Goblin years</p>
-                  <p class="date-value" id="display-age">???</p>
-                </div>
+              <p class="field-label">Guest of honor</p>
+              <p class="display-name" id="display-name">Birthday Legend</p>
+              <div>
+                <p class="field-label">Party date</p>
+                <p class="date-value" id="display-date">Not set</p>
               </div>
             </div>
           </div>
           <div class="card-footer">
-            <span>Certified by absolutely nobody</span>
+            <span>Perks: cake • chaos • questionable dancing</span>
             <span class="stamp">NOT AN ID</span>
           </div>
         </article>
-        <p class="tip">The big warning is part of the card on purpose. Keep the prank obviously fictional.</p>
+        <p class="tip">The big warning is part of the pass on purpose. Keep the joke obviously fictional.</p>
       </section>
     </div>
   </main>
@@ -243,25 +237,13 @@
     const avatar = document.querySelector("#avatar");
 
     nameInput.addEventListener("input", () => {
-      document.querySelector("#display-name").textContent = nameInput.value.trim() || "Mystery Goblin";
+      document.querySelector("#display-name").textContent = nameInput.value.trim() || "Birthday Legend";
     });
 
     dateInput.addEventListener("input", () => {
       const date = dateInput.value ? new Date(`${dateInput.value}T12:00:00`) : null;
-      const today = new Date();
-      let age = null;
-
-      if (date && !Number.isNaN(date.getTime()) && date <= today) {
-        age = today.getFullYear() - date.getFullYear();
-        const birthdayHasPassed =
-          today.getMonth() > date.getMonth() ||
-          (today.getMonth() === date.getMonth() && today.getDate() >= date.getDate());
-        if (!birthdayHasPassed) age -= 1;
-      }
-
       document.querySelector("#display-date").textContent =
         date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString("en-GB") : "Not set";
-      document.querySelector("#display-age").textContent = age === null ? "???" : `${age} (for fun)`;
     });
 
     photoInput.addEventListener("change", () => {
